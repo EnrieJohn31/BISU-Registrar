@@ -6,11 +6,11 @@
 |---|---|
 | Plan status | Draft, based on inspected files |
 | Implementation | Foundation and Part 03 merged; Part 04 and completed waiting-work slices included in [release PR #11](https://github.com/EnrieJohn31/BISU-Registrar/pull/11); transaction modules not started |
-| Validation | Fresh local release foundation: 167 tests / 944 assertions; [release evidence and GitHub checks](../docs/RELEASE-2026-10-18.md). Historical foundation/Part 03 evidence below. Office acceptance pending |
+| Validation | DEV-10 with merged dependency updates at `7b38006`: 180 tests / 1,105 assertions passed on 2026-11-30. Earlier release: 167 tests / 944 assertions; [release evidence and GitHub checks](../docs/RELEASE-2026-10-18.md). Historical foundation/Part 03 evidence below. Office acceptance pending |
 | Deployment | Local Docker configured; staging and production not recorded |
 | Owner | Project developer / MIS, assignment pending |
 | Dependencies | None |
-| Updated | 2026-10-18 |
+| Updated | 2026-11-30 |
 
 ## Purpose
 
@@ -20,7 +20,7 @@ Establish the starting point so future work extends the existing application and
 
 | Area | Evidence / current state |
 |---|---|
-| Backend | Laravel 13; setup lockfile resolved framework 13.36.0; PHP 8.4 in Docker |
+| Backend | Laravel 13; DEV-10 lockfile resolves framework 13.44.1 and Inertia Laravel 3.8.0; PHP 8.4 in Docker |
 | Frontend | Vue 3, Inertia 3, TypeScript, Tailwind CSS 4, shadcn-vue, Vite |
 | Authentication | Starter login, registration, email verification, password recovery, account settings, two-factor/passkey support |
 | Screens | BISU-branded welcome/authentication, role-aware dashboard, staff Users/role/credential screens, audit viewer and client records; DEV-8 replaces shared/browser starter marks with the campus-hosted BISU seal |

@@ -2,13 +2,15 @@
 
 [Project index](index.md) | [Waiting-work list](97-work-while-waiting.md) | [Decisions](90-decisions-and-open-questions.md) | [Change log](92-planning-change-log.md)
 
-## Current position — 2026-11-02
+## Current position — 2026-11-30
 
-**DEV-10 (C22) is done: a development-only "Email me the code" button that sends the current two-factor code to Mailpit.** It is committed on its own branch `feat/dev-two-factor-email-2026-11-01`, started from `main` after PR #12, and pushed to GitHub at the owner's request (C23). No pull request or merge yet.
+The DEV-10 feature branch includes the merged Dependabot updates from main at `76c0aed`. Merge `7b38006` brings in Inertia Laravel 3.8.0, Laravel 13.44.1 and Larastan 3.13.2. The owner authorized pushing this feature branch and its [development quick-start guide](../docs/BISU%20Registrar%20-%20How%20to%20Open%20and%20Use%20It.pptx) under C25.
 
-**DEV-9 UI refresh is merged into `main` through [PR #12](https://github.com/EnrieJohn31/BISU-Registrar/pull/12) (C19–C21, merge `a273f3d`, 2026-11-01).** The owner approved the look on 2026-11-02. A plain-language snapshot of the whole system, including the folder structure, is in [Overall_System_Status.md](../Overall_System_Status.md). The offices have not sent answers yet, so the owner chose UI and tester-convenience work for now. Part 05 still needs the owner's design approval (proposed C15) before any build. Campus deployment is still pending.
+On this merged lockfile, `check.ps1` passed all 180 tests (1,105 assertions), the Vite/Wayfinder build, lint, TypeScript, Pint and Larastan on 2026-11-30. The development services restarted after the check. The last saved browser-suite run was for DEV-9.
 
-The owner reported the **phone test (OPS-1) done** on 2026-11-01. Phone model/OS/browser versions and whether a second laptop was checked were not recorded. Normal loopback development is running.
+Composer's locked audit reports six advisories for WebAuthn 5.3.9, five for Serializer 8.1.9, and one for the development dependency Symfony YAML 8.1.9. The owner requested a separate local branch for the first two packages. Track [the YAML advisory](https://github.com/symfony/symfony/security/advisories/GHSA-hwfg-qwvh-2wfx) as a separate dependency update.
+
+DEV-9 is on main through [PR #12](https://github.com/EnrieJohn31/BISU-Registrar/pull/12). DEV-10 adds development-only two-factor emails to Mailpit. The [overall system snapshot](../Overall_System_Status.md) describes the implemented workflows. Office responses, Part 05 design approval and campus deployment are still pending.
 
 ### Project status at a glance
 
@@ -43,7 +45,7 @@ Earlier the same day: a refused recovery code had already been used. The test ac
 
 1. **Try it:** sign in with your own account. You will be sent to Settings → Security to set up two-factor. Click **Enable 2FA** → **Continue** → **Email me the code**, open http://localhost:8026, enter the code and **save the recovery codes it shows**.
 2. **DEV-10 is pushed** on `feat/dev-two-factor-email-2026-11-01`. When you want it in `main`, ask for a pull request; GitHub CI then runs the full checks. Further UI changes start on a new branch from `main`; colours are all in `app.css`.
-3. Docker Desktop was not running on 2026-11-02. Start it, then `docker compose -f docker-compose.dev.yml up -d`.
+3. Prepare and validate the local security branch. A separate owner decision covers the YAML advisory. Publish or merge the security fixes only after approval.
 4. **You review the [Part 05 design](05-services-requirements-and-fees.md#slice-1-design-catalog-core-dev-5-2026-10-18)** and approve, change or reject the seven proposals (including `services.view`). On approval I record C15 and build DEV-6 on a new local branch.
 5. **Start the baseline (OF-4):** agree the method with the adviser, inform the Data Protection Officer and get each office head's signature (page 2 of the [kit](baseline-kit.pdf)) before observing.
 6. **Send or follow up the [requirements checklist](requirements.pdf)**, starting with its "six to get first". The rest of the Citizen's Charter unlocks Part 05 slice 2.
@@ -68,7 +70,7 @@ Earlier the same day: a refused recovery code had already been used. The test ac
 - Two sessions worked in this checkout on 2026-11-01. Check `git status` and the branch before committing, and commit only the files of one slice. The merged `feat/ui-refresh-2026-11-01` branch is finished; do not add to it.
 - Tests that switch to `APP_ENV=local` must turn off `PreventRequestForgery`: Laravel skips CSRF only in the testing environment.
 - The isolated browser suite downloads Composer/npm packages on every run. A slow connection made one attempt time out on 2026-11-01 (GitHub download, not a test failure); rerun when the network is stable.
-- Keep real records, private documents, secrets, runtime data and backups out of Git. Preserve human commit authorship and the attribution/push guards. Commit locally by default; C20 and C21 covered the DEV-9 branch and PR #12 only, and C23 the DEV-10 branch push only. Any further push, pull request or merge needs an explicit request.
+- Keep real records, private documents, secrets, runtime data and backups out of Git. Preserve human commit authorship and the attribution/push guards. Commit locally by default; C20 and C21 covered the DEV-9 branch and PR #12 only, and C23 the DEV-10 branch push only. C25 authorizes the November 30 feature-branch push. Any later publication requires an explicit request.
 - Builds with registration disabled still fail because `Register.vue` (and the welcome/login pages, which now hide the links but still import the route) import a route that generation omits. Record a separate technical fix before using that setting.
 - New pages should use `PageHeader`, the semantic colour tokens (not raw hex or palette classes) and `.stack-table` with `data-label` cells for lists. Dashboard tiles must follow the target route's policy, not the shared permission list, because that list is not office-aware.
 - For Part 05: enforce the office in the policy, name composite indexes explicitly (MySQL 64-character limit), compare JSON in tests with `assertEquals`, and keep PHP and TypeScript permission lists in step.

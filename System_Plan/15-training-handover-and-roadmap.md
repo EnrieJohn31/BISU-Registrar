@@ -5,12 +5,16 @@
 | Tracking field | Value |
 |---|---|
 | Plan status | Draft |
-| Implementation | Planning documents created; user/operations manuals not started |
+| Implementation | Local development quick-start guide available. Office manuals and operations handover pending |
 | Validation | Training and handover acceptance not started |
 | Deployment | Not deployed / not handed over |
 | Owner | Project coordinator, office trainers and MIS support owner; names pending |
 | Dependencies | Draft alongside Parts 03–12; finalize with Parts 13–14 |
-| Updated | 2026-10-17 |
+| Updated | 2026-11-30 |
+
+## Development quick-start guide
+
+The [35-slide picture guide](../docs/BISU%20Registrar%20-%20How%20to%20Open%20and%20Use%20It.pptx) covers opening the local test system, signing in, managing client and staff records, and using account settings. Screenshots use demonstration data. Campus procedures and training acceptance still depend on office review.
 
 ## Deliverables
 

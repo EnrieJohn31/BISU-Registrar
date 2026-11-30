@@ -2,7 +2,7 @@
 
 [Back to index](index.md)
 
-Updated: 2026-10-18. This register distinguishes owner-confirmed scope from proposed implementation defaults and institution-specific rules. Open decisions do not prevent writing or reviewing plans; they gate only the affected implementation or rollout. Which milestone each decision gates is shown in [94](94-team-schedule-and-risks.md#iterations-and-decision-gates); the questions to ask are in [95](95-office-interview-checklist.md).
+Updated: 2026-11-30. This register distinguishes owner-confirmed scope from proposed implementation defaults and institution-specific rules. Open decisions do not prevent writing or reviewing plans; they gate only the affected implementation or rollout. Which milestone each decision gates is shown in [94](94-team-schedule-and-risks.md#iterations-and-decision-gates); the questions to ask are in [95](95-office-interview-checklist.md).
 
 ```mermaid
 flowchart LR
@@ -40,6 +40,8 @@ flowchart LR
 | C21 | Open a pull request for the DEV-9 branch and merge it into `main` once the required checks pass | Project owner, 2026-11-01 | Publishes DEV-9 through [PR #12](https://github.com/EnrieJohn31/BISU-Registrar/pull/12) with branch protection, required checks and human authorship intact. No campus deployment, Part 05 approval or office-policy change; later publication still needs an explicit request |
 | C22 | Testers without an authenticator app may have the current two-factor code emailed to the development test inbox (Mailpit), as a development-only helper. The owner chose this over email codes as a real second factor | Project owner, 2026-11-01 | DEV-10. Works only when `APP_ENV=local` and `BISU_DEV_TWO_FACTOR_EMAIL` is on; campus servers never email codes. C09 is unchanged: sensitive roles still need confirmed TOTP. Real email codes would need a new decision, D11 mail delivery, and must not share the mailbox that password reset uses |
 | C23 | Commit the untracked DEV-10 work and the status/plan updates with clear messages, and push them to GitHub | Project owner, 2026-11-02 | Publishes branch `feat/dev-two-factor-email-2026-11-01` (from `main` after PR #12) with human authorship and the attribution guards. No pull request, merge to `main`, campus deployment or office-policy change; those need their own request |
+| C24 | Proceed with the Dependabot updates #13, #14 and #15 because they are essential | Project owner, 2026-11-30 | Merged #15 (Larastan 3.13.2) and the rebased #13 (inertia-laravel 3.8.0, Laravel 13.44.1, Symfony 8.2.0) after their GitHub checks passed; #14 closed by Dependabot as superseded. Covers these three pull requests only: other dependency changes, pushes or merges need their own request |
+| C25 | Push the merged dependency and guide updates on the DEV-10 feature branch. Prepare and test the WebAuthn and Serializer fixes on a separate local branch. | Project owner, 2026-11-30 | Publishing the security branch or merging either branch requires a further request. Record the Symfony YAML advisory for separate follow-up. |
 
 ## Proposed defaults, awaiting process review
 
